@@ -229,8 +229,6 @@ async function onChatLoaded() {
 
 export async function init() {
     eventSource.on(event_types.CHARACTER_MESSAGE_RENDERED, onMessageRendered);
-    eventSource.on(event_types.MESSAGE_EDITED, onMessageRendered);
-    eventSource.on(event_types.MESSAGE_SWIPED, onMessageRendered);
     eventSource.on(event_types.CHAT_CHANGED, onChatLoaded);
-    console.log('[message-fixer] SR Message Fixer v2.1 initialized — edit and swipe re-theme support');
+    console.log('[message-fixer] SR Message Fixer v2.0 initialized — no global regex hooks');
 }
