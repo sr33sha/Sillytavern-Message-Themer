@@ -11,12 +11,21 @@ const STATS_RE = /📊 STATS\s*\n+\s*Trust:\s*(\d{1,3})\s*\n+\s*Tension:\s*(\d{1
 
 // ─── HTML builders ─────────────────────────────────────────────────────────────
 
+// Show model text as plain text so it can never run as HTML
+function escapeHTML(text) {
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
 function buildHUDHTML(content) {
-    return `<div style="background:rgba(14,116,144,.15);border:1px solid rgba(103,232,249,.35);border-radius:10px;padding:8px 12px;margin:4px 0;width:100%;box-sizing:border-box;"><div style="font-weight:700;color:#67e8f9;font-size:.82em;margin-bottom:3px;">🌐 HUD</div><div style="font-family:monospace;font-size:.82em;color:#a5f3fc;">${content.trim()}</div></div>`;
+    return `<div style="background:rgba(14,116,144,.15);border:1px solid rgba(103,232,249,.35);border-radius:10px;padding:8px 12px;margin:4px 0;width:100%;box-sizing:border-box;"><div style="font-weight:700;color:#67e8f9;font-size:.82em;margin-bottom:3px;">🌐 HUD</div><div style="font-family:monospace;font-size:.82em;color:#a5f3fc;">${escapeHTML(content.trim())}</div></div>`;
 }
 
 function buildIMHTML(rawContent) {
-    const content = rawContent
+    const content = escapeHTML(rawContent)
         .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*([^*\n<>]+?)\*/g, '<em>$1</em>');
     return `<div style="background:rgba(120,53,15,.15);border:1px solid rgba(234,88,12,.35);border-radius:10px;padding:8px 12px;margin:4px 0;width:100%;box-sizing:border-box;"><div style="font-weight:700;color:#fb923c;font-size:.82em;margin-bottom:3px;">💭 Inner Monologue</div><div style="font-style:italic;color:#fde68a;font-size:.88em;line-height:1.5;">${content}</div></div>`;
@@ -38,12 +47,12 @@ function buildStatsHTML(t, ten, aff, lus, loy, emo, v1n, v1, v2n, v2, s1n, s1, s
         row('LOYALTY',    loy, 'linear-gradient(90deg,#a78bfa,#7c3aed)') +
         `</div>` +
         `<div style="margin-top:5px;padding-top:4px;border-top:1px solid rgba(124,58,237,.25);display:flex;flex-direction:column;gap:2px;">` +
-        `<div><b style="color:#c4b5fd;">${v1n}</b> Virginity: ${v1}</div>` +
-        `<div><b style="color:#c4b5fd;">${v2n}</b> Virginity: ${v2}</div>` +
-        `<div><b style="color:#c4b5fd;">${s1n}</b> Status: ${s1}</div>` +
-        `<div><b style="color:#c4b5fd;">${s2n}</b> Status: ${s2}</div>` +
-        `<div>Emotion: <span style="color:#ede9fe;">${emo.trim()}</span></div>` +
-        `<div>Current Dynamic: <b style="color:#ede9fe;">${dyn.trim()}</b></div>` +
+        `<div><b style="color:#c4b5fd;">${escapeHTML(v1n)}</b> Virginity: ${escapeHTML(v1)}</div>` +
+        `<div><b style="color:#c4b5fd;">${escapeHTML(v2n)}</b> Virginity: ${escapeHTML(v2)}</div>` +
+        `<div><b style="color:#c4b5fd;">${escapeHTML(s1n)}</b> Status: ${escapeHTML(s1)}</div>` +
+        `<div><b style="color:#c4b5fd;">${escapeHTML(s2n)}</b> Status: ${escapeHTML(s2)}</div>` +
+        `<div>Emotion: <span style="color:#ede9fe;">${escapeHTML(emo.trim())}</span></div>` +
+        `<div>Current Dynamic: <b style="color:#ede9fe;">${escapeHTML(dyn.trim())}</b></div>` +
         `</div></div>`
     );
 }
