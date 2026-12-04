@@ -141,6 +141,14 @@ function processHUD(mesEl, raw) {
 function processIM(mesEl, raw) {
     const m = raw.match(IM_RE);
     if (!m) return;
+
+    // Blank line after the heading: the heading is alone, so the thought is the next element
+    const header = Array.from(mesEl.childNodes)
+        .find(n => (n.textContent || '').includes('💭 Inner Monologue'));
+    if (header && header.textContent.trim() === '💭 Inner Monologue') {
+        header.nextElementSibling?.remove();
+    }
+
     removeRawBlock(mesEl, '💭 Inner Monologue');
     appendHTML(mesEl, buildIMHTML(m[1]));
 }
