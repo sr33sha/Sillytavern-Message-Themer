@@ -47,11 +47,11 @@ function buildStatsHTML(t, ten, aff, lus, loy, emo, v1n, v1, v2n, v2, s1n, s1, s
         row('LOYALTY',    loy, 'linear-gradient(90deg,#a78bfa,#7c3aed)') +
         `</div>` +
         `<div style="margin-top:5px;padding-top:4px;border-top:1px solid rgba(124,58,237,.25);display:flex;flex-direction:column;gap:2px;">` +
+        `<div>Emotion: <span style="color:#ede9fe;">${escapeHTML(emo.trim())}</span></div>` +
         `<div><b style="color:#c4b5fd;">${escapeHTML(v1n)}</b> Virginity: ${escapeHTML(v1)}</div>` +
         `<div><b style="color:#c4b5fd;">${escapeHTML(v2n)}</b> Virginity: ${escapeHTML(v2)}</div>` +
         `<div><b style="color:#c4b5fd;">${escapeHTML(s1n)}</b> Status: ${escapeHTML(s1)}</div>` +
         `<div><b style="color:#c4b5fd;">${escapeHTML(s2n)}</b> Status: ${escapeHTML(s2)}</div>` +
-        `<div>Emotion: <span style="color:#ede9fe;">${escapeHTML(emo.trim())}</span></div>` +
         `<div>Current Dynamic: <b style="color:#ede9fe;">${escapeHTML(dyn.trim())}</b></div>` +
         `</div></div>`
     );
